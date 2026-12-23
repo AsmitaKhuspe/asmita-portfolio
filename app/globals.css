@@ -20,6 +20,7 @@
   --color-sun: #fff04a;
   --color-kumkum: #c8161d;
   --color-ink: #1d2a5b;
+  --zari-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 11l9 9-9 9-9-9z' fill='%230f6a45'/%3E%3C/svg%3E");
   --font-display: var(--font-rozha), Georgia, serif;
   --font-sans: var(--font-hanken), system-ui, sans-serif;
   --font-round: var(--font-baloo), "Trebuchet MS", sans-serif;
@@ -56,9 +57,11 @@
 .curtain .zari-v { position: absolute; top: 0; bottom: 0; width: 64px; }
 .curtain-left .zari-v { right: 0; }
 .curtain-right .zari-v { left: 0; }
-.zari-v { border-inline: 7px solid var(--color-zari); background: linear-gradient(45deg, #0000 35%, var(--color-zari) 35% 65%, #0000 65%) 50% 0 / 40px 40px, linear-gradient(-45deg, #0000 35%, var(--color-zari) 35% 65%, #0000 65%) 50% 0 / 40px 40px, var(--color-leaf); }
-.zari-h { height: 46px; border-block: 6px solid var(--color-zari); background: linear-gradient(45deg, #0000 35%, var(--color-zari) 35% 65%, #0000 65%) 0 50% / 34px 34px, linear-gradient(-45deg, #0000 35%, var(--color-zari) 35% 65%, #0000 65%) 0 50% / 34px 34px, var(--color-leaf); }
-.pelmet { position: absolute; inset: 0 0 auto; height: 92px; z-index: 3; background: radial-gradient(ellipse 80px 78px at 80px 8px, var(--color-paithani) 0 80%, var(--color-zari) 80.6% 90%, var(--color-leaf) 90.6% 99%, #0000 100%) 50% 0 / 160px 100%; }
+/* --zari sets the size of the pattern */
+.zari-v, .zari-h { border: 0 solid var(--color-zari); background: var(--zari-tile) 50% 50% / var(--zari) var(--zari), var(--zari-tile) calc(50% + var(--zari) / 2) calc(50% + var(--zari) / 2) / var(--zari) var(--zari), var(--color-zari); }
+.zari-v { --zari: 40px; border-inline-width: 7px; }
+.zari-h { --zari: 34px; height: 46px; border-block-width: 6px; }
+.pelmet { position: absolute; inset: 0 0 auto; height: 92px; z-index: 3; background: radial-gradient(ellipse 80px 78px at 80px 8px, var(--color-paithani) 0 80%, var(--color-zari) 80.6% 90%, var(--color-leaf) 90.6% 99%, #0000 100%) 50% 0 / 160px 100% repeat-x; }
 .rope-line { position: relative; flex: 1; width: 13px; transition: margin .3s; background: repeating-linear-gradient(160deg, var(--color-paper) 0 8px, var(--color-plum) 8px 11px); }
 .rope-line::after { content: ""; position: absolute; left: 50%; bottom: -16px; width: 26px; height: 42px; margin-left: -13px; border-radius: 13px 13px 3px 3px; background: var(--color-paper); }
 .rope:active .rope-line { margin-bottom: -14px; }
@@ -72,7 +75,7 @@
   .stage-floor { inset: 490px 0 0; }
   .stage-lead { left: 50%; bottom: auto; top: 296px; height: auto; width: min(82vw, 350px); }
   .stage::after { content: ""; position: absolute; inset: 680px 0 0; background: var(--color-leaf); }
-  .curtain .zari-v { width: 26px; border-inline-width: 3px; background-size: 16px 16px, 16px 16px, auto; }
+  .curtain .zari-v { --zari: 16px; width: 26px; border-inline-width: 3px; }
 }
 
 /* Sliders */

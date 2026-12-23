@@ -21,7 +21,7 @@ export function Props() {
             <button type="button" aria-pressed={item.name === picked} onClick={() => setPicked(item.name)} className="group flex w-full flex-col items-center justify-end">
               <span className="block w-[66%] max-w-[104px] origin-bottom transition-transform duration-300 group-hover:-rotate-4 group-aria-pressed:-translate-y-3 group-aria-pressed:rotate-4"><PropArt logo={item.logo} /></span>
               <span className="flex h-11 w-full items-center justify-center bg-paithani px-1 text-center font-round text-[clamp(15px,1.6vw,21px)] leading-none font-bold text-white group-aria-pressed:text-sun">{item.name}</span>
-              <span aria-hidden="true" className="zari-h h-6! w-full border-y-4! bg-size-[18px_18px,18px_18px,auto]!" />
+              <span aria-hidden="true" className="zari-h h-6! w-full border-y-4! [--zari:18px]!" />
             </button>
           </li>
         ))}
