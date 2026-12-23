@@ -1,7 +1,10 @@
+// On Vercel the address is known by itself. Set NEXT_PUBLIC_SITE_URL only for a custom domain.
+const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
 export const site = {
   name: "Asmita Khuspe",
   role: "Consultant at EY",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL || (vercel ? `https://${vercel}` : "http://localhost:3000"),
   title: "Asmita Khuspe | Cloud consultant, Kubernetes and AI speaker",
   description:
     "Asmita Khuspe is a consultant at EY, AWS and Google Cloud certified, and a speaker on Kubernetes, cloud security and AI at tech communities across India.",
